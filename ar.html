@@ -2,11 +2,40 @@
 <html>
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BMSCE Lab-Bench AR Test</title>
+    <title>BMSCE Lab-Bench AR Copilot</title>
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <style>
+      #ui-controls {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 999;
+      }
+      .btn {
+        background: #1C1C1E;
+        color: #00FF88;
+        border: 2px solid #00FF88;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-family: sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
   </head>
   <body style="margin: 0; overflow: hidden;">
+    
+    <!-- On-Screen Step Buttons -->
+    <div id="ui-controls">
+      <button class="btn" onclick="changeStep(-1)">&larr; Prev</button>
+      <button class="btn" onclick="changeStep(1)">Next Step &rarr;</button>
+    </div>
+
     <a-scene
       mindar-image="imageTargetSrc: ./targets.mind;"
       color-space="sRGB"
@@ -17,20 +46,38 @@
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity mindar-image-target="targetIndex: 0">
-        <!-- 3D Red Pointer Arrow -->
-        <a-cone position="0 0.15 0.1" rotation="180 0 0" radius-bottom="0.07" height="0.16" color="#FF3B30"></a-cone>
-        <a-cylinder position="0 0.30 0.1" radius="0.025" height="0.18" color="#FF3B30"></a-cylinder>
-
-        <!-- Floating Dark Badge + Green Instruction Text -->
-        <a-plane position="0 0.50 0.1" width="1.15" height="0.26" color="#1C1C1E" opacity="0.92"></a-plane>
-        <a-text
-          value="STEP 1: Target Detected!"
-          position="0 0.50 0.12"
-          align="center"
-          color="#00FF88"
-          width="2.1"
-        ></a-text>
+        <!-- Movable 3D Pointer Group -->
+        <a-entity id="pointer" position="0 0 0.1">
+          <a-cone position="0 0.15 0" rotation="180 0 0" radius-bottom="0.07" height="0.16" color="#FF3B30"></a-cone>
+          <a-cylinder position="0 0.30 0" radius="0.025" height="0.18" color="#FF3B30"></a-cylinder>
+          <a-plane position="0 0.50 0" width="1.25" height="0.26" color="#1C1C1E" opacity="0.92"></a-plane>
+          <a-text
+            id="step-label"
+            value="STEP 1: Play / Pause"
+            position="0 0.50 0.02"
+            align="center"
+            color="#00FF88"
+            width="2.1"
+          ></a-text>
+        </a-entity>
       </a-entity>
     </a-scene>
+
+    <script>
+      const steps = [
+        { x: 0, y: 0, text: "STEP 1: Play / Pause" },
+        { x: 0.25, y: 1.45, text: "STEP 2: Power Button" },
+        { x: 0.18, y: -0.35, text: "STEP 3: Open Netflix" }
+      ];
+      let current = 0;
+
+      function changeStep(dir) {
+        current = (current + dir + steps.length) % steps.length;
+        const pointer = document.getElementById("pointer");
+        const label = document.getElementById("step-label");
+        pointer.setAttribute("position", `${steps[current].x} ${steps[current].y} 0.1`);
+        label.setAttribute("value", steps[current].text);
+      }
+    </script>
   </body>
 </html>
