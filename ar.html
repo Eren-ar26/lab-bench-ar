@@ -28,9 +28,7 @@
       }
     </style>
   </head>
-  <body style="margin: 0; overflow: hidden;">
-    
-    <!-- On-Screen Step Buttons -->
+<body style="margin: 0; overflow: hidden;">
     <div id="ui-controls">
       <button class="btn" onclick="changeStep(-1)">&larr; Prev</button>
       <button class="btn" onclick="changeStep(1)">Next Step &rarr;</button>
@@ -45,38 +43,98 @@
     >
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-      <a-entity mindar-image-target="targetIndex: 0">
-        <!-- Movable 3D Pointer Group -->
-        <a-entity id="pointer" position="0 0 0.1">
-          <a-cone position="0 0.15 0" rotation="180 0 0" radius-bottom="0.07" height="0.16" color="#FF3B30"></a-cone>
-          <a-cylinder position="0 0.30 0" radius="0.025" height="0.18" color="#FF3B30"></a-cylinder>
-          <a-plane position="0 0.50 0" width="1.25" height="0.26" color="#1C1C1E" opacity="0.92"></a-plane>
-          <a-text
-            id="step-label"
-            value="STEP 1: Play / Pause"
-            position="0 0.50 0.02"
-            align="center"
-            color="#00FF88"
-            width="2.1"
-          ></a-text>
+      <!-- Target 0: Tektronix AFG 3022B -->
+      <a-entity id="target-0" mindar-image-target="targetIndex: 0">
+        <a-entity id="pointer-0" position="0.14 0.28 0.1">
+          <a-cone position="0 0.12 0" rotation="180 0 0" radius-bottom="0.05" height="0.12" color="#FF3B30"></a-cone>
+          <a-cylinder position="0 0.24 0" radius="0.02" height="0.14" color="#FF3B30"></a-cylinder>
+          <a-plane position="0 0.40 0" width="1.1" height="0.22" color="#1C1C1E" opacity="0.92"></a-plane>
+          <a-text id="label-0" value="STEP 1: Press 'Sine' Waveform" position="0 0.40 0.02" align="center" color="#00FF88" width="1.8"></a-text>
+        </a-entity>
+      </a-entity>
+
+      <!-- Target 1: Four Probe Set-Up -->
+      <a-entity id="target-1" mindar-image-target="targetIndex: 1">
+        <a-entity id="pointer-1" position="-0.15 -0.15 0.1">
+          <a-cone position="0 0.12 0" rotation="180 0 0" radius-bottom="0.05" height="0.12" color="#FF3B30"></a-cone>
+          <a-cylinder position="0 0.24 0" radius="0.02" height="0.14" color="#FF3B30"></a-cylinder>
+          <a-plane position="0 0.40 0" width="1.1" height="0.22" color="#1C1C1E" opacity="0.92"></a-plane>
+          <a-text id="label-1" value="STEP 1: Connect Current Probes" position="0 0.40 0.02" align="center" color="#00FF88" width="1.8"></a-text>
+        </a-entity>
+      </a-entity>
+
+      <!-- Target 2: Digital IC Trainer -->
+      <a-entity id="target-2" mindar-image-target="targetIndex: 2">
+        <a-entity id="pointer-2" position="-0.32 -0.35 0.1">
+          <a-cone position="0 0.12 0" rotation="180 0 0" radius-bottom="0.05" height="0.12" color="#FF3B30"></a-cone>
+          <a-cylinder position="0 0.24 0" radius="0.02" height="0.14" color="#FF3B30"></a-cylinder>
+          <a-plane position="0 0.40 0" width="1.1" height="0.22" color="#1C1C1E" opacity="0.92"></a-plane>
+          <a-text id="label-2" value="STEP 1: Turn ON Main Power" position="0 0.40 0.02" align="center" color="#00FF88" width="1.8"></a-text>
+        </a-entity>
+      </a-entity>
+
+      <!-- Target 3: 3MHz Signal Generator -->
+      <a-entity id="target-3" mindar-image-target="targetIndex: 3">
+        <a-entity id="pointer-3" position="-0.10 -0.10 0.1">
+          <a-cone position="0 0.12 0" rotation="180 0 0" radius-bottom="0.05" height="0.12" color="#FF3B30"></a-cone>
+          <a-cylinder position="0 0.24 0" radius="0.02" height="0.14" color="#FF3B30"></a-cylinder>
+          <a-plane position="0 0.40 0" width="1.1" height="0.22" color="#1C1C1E" opacity="0.92"></a-plane>
+          <a-text id="label-3" value="STEP 1: Select Waveform" position="0 0.40 0.02" align="center" color="#00FF88" width="1.8"></a-text>
         </a-entity>
       </a-entity>
     </a-scene>
 
     <script>
-      const steps = [
-        { x: 0, y: 0, text: "STEP 1: Play / Pause" },
-        { x: 0.25, y: 1.45, text: "STEP 2: Power Button" },
-        { x: 0.18, y: -0.35, text: "STEP 3: Open Netflix" }
-      ];
-      let current = 0;
+      const allSteps = {
+        0: [
+          { x: 0.14, y: 0.28, text: "STEP 1: Press 'Sine' Waveform" },
+          { x: 0.25, y: 0.14, text: "STEP 2: Set Frequency (1 kHz)" },
+          { x: 0.36, y: 0.14, text: "STEP 3: Set Amplitude (2 Vpp)" },
+          { x: 0.14, y: -0.25, text: "STEP 4: Connect BNC & Press Output ON" }
+        ],
+        1: [
+          { x: -0.15, y: -0.15, text: "STEP 1: Connect Current Probes" },
+          { x: 0.20, y: -0.15, text: "STEP 2: Connect Voltage Probes" },
+          { x: 0.20, y: 0.05, text: "STEP 3: Select Multiplier (X1 / X10)" },
+          { x: 0.38, y: 0.02, text: "STEP 4: Caution - Set Oven Lo First" }
+        ],
+        2: [
+          { x: -0.32, y: -0.35, text: "STEP 1: Turn ON Main Power" },
+          { x: -0.25, y: 0.15, text: "STEP 2: Insert IC in ZIF Socket" },
+          { x: 0.22, y: 0.15, text: "WARNING: Socket 5 Not Working!" },
+          { x: 0.05, y: 0.32, text: "STEP 3: Test Logic Inputs & LEDs" }
+        ],
+        3: [
+          { x: -0.10, y: -0.10, text: "STEP 1: Select Waveform Type" },
+          { x: 0.02, y: 0.12, text: "STEP 2: Adjust Frequency Knob" },
+          { x: 0.38, y: 0.12, text: "STEP 3: Set Output Amplitude" },
+          { x: 0.38, y: -0.10, text: "STEP 4: Connect BNC Output Cable" }
+        ]
+      };
+
+      let activeTarget = 0;
+      let stepIndex = 0;
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`target-${i}`).addEventListener("targetFound", () => {
+          activeTarget = i;
+          stepIndex = 0;
+          updateUI();
+        });
+      }
 
       function changeStep(dir) {
-        current = (current + dir + steps.length) % steps.length;
-        const pointer = document.getElementById("pointer");
-        const label = document.getElementById("step-label");
-        pointer.setAttribute("position", `${steps[current].x} ${steps[current].y} 0.1`);
-        label.setAttribute("value", steps[current].text);
+        const list = allSteps[activeTarget];
+        stepIndex = (stepIndex + dir + list.length) % list.length;
+        updateUI();
+      }
+
+      function updateUI() {
+        const list = allSteps[activeTarget];
+        const pointer = document.getElementById(`pointer-${activeTarget}`);
+        const label = document.getElementById(`label-${activeTarget}`);
+        pointer.setAttribute("position", `${list[stepIndex].x} ${list[stepIndex].y} 0.1`);
+        label.setAttribute("value", list[stepIndex].text);
       }
     </script>
   </body>
